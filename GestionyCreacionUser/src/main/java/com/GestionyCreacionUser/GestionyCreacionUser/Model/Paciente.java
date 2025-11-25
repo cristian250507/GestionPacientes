@@ -1,0 +1,29 @@
+package com.GestionyCreacionUser.GestionyCreacionUser.Model;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "paciente")
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+
+public class Paciente {
+
+    @Id
+    @Column(unique = true, length = 13)
+    private String rut;
+
+    @Column(nullable = false, length = 50, unique = false)
+    private String nombre;
+
+    @Column(nullable = false)
+    private String correo;
+
+    @Column(nullable = false, length = 30)
+    private String contraseña;
+
+}
